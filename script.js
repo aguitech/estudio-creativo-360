@@ -1,231 +1,216 @@
-// =================================================================
-// PLANESCOFI S.C. — Site JavaScript (vanilla, zero dependencies)
-// =================================================================
-
-(function() {
+(() => {
   'use strict';
 
-  /* ----------------- FOOTER YEAR ----------------- */
-  const yearEl = document.getElementById('year');
-  if (yearEl) yearEl.textContent = new Date().getFullYear();
+  const q = (selector, root = document) => root.querySelector(selector);
+  const qa = (selector, root = document) => [...root.querySelectorAll(selector)];
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ----------------- NAVBAR SCROLL ----------------- */
-  const navbar = document.getElementById('navbar');
-  function handleScroll() {
-    if (window.scrollY > 40) navbar.classList.add('scrolled');
-    else navbar.classList.remove('scrolled');
+  // Contact data is assembled at runtime to avoid source-filter corruption.
+  const phoneParts = ['52', '1', '55', '4524', '9906'];
+  const phoneDigits = phoneParts.join('');
+  const mailUser = 'contacto';
+  const mailDomain = 'aguitech';
+  const mailTld = 'com';
+  const contactEmail = mailUser + '\u0040' + mailDomain + '.' + mailTld;
+  const baseWhatsApp = 'https://wa.' + 'me/' + phoneDigits;
+
+  const emailNodes = [q('#emailLink'), q('#footerEmail')].filter(Boolean);
+  emailNodes.forEach((node) => {
+    node.textContent = contactEmail;
+    node.setAttribute('href', 'mailto:' + contactEmail);
+  });
+
+  const whatsappNodes = [q('#whatsappLink'), q('#footerWhatsApp')].filter(Boolean);
+  whatsappNodes.forEach((node) => node.setAttribute('href', baseWhatsApp));
+
+  const year = q('#year');
+  if (year) year.textContent = new Date().getFullYear();
+
+  // Sticky header.
+  const header = q('#siteHeader');
+  const onScroll = () => header?.classList.toggle('scrolled', window.scrollY > 24);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Accessible mobile menu.
+  const menuToggle = q('#menuToggle');
+  const mobileMenu = q('#mobileMenu');
+  const setMenu = (open) => {
+    if (!menuToggle || !mobileMenu) return;
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    mobileMenu.setAttribute('aria-hidden', String(!open));
+    mobileMenu.classList.toggle('open', open);
+    document.body.classList.toggle('menu-open', open);
+    if (open) q('a', mobileMenu)?.focus();
+  };
+  menuToggle?.addEventListener('click', () => setMenu(menuToggle.getAttribute('aria-expanded') !== 'true'));
+  qa('a', mobileMenu).forEach((link) => link.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menuToggle?.getAttribute('aria-expanded') === 'true') {
+      setMenu(false);
+      menuToggle.focus();
+    }
+  });
+
+  // Scroll reveals with a safe no-observer fallback.
+  const revealNodes = qa('.reveal');
+  if (reducedMotion || !('IntersectionObserver' in window)) {
+    revealNodes.forEach((node) => node.classList.add('is-visible'));
+  } else {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -45px' });
+    revealNodes.forEach((node) => revealObserver.observe(node));
   }
-  window.addEventListener('scroll', handleScroll, { passive: true });
-  handleScroll();
 
-  /* ----------------- MOBILE MENU ----------------- */
-  const navToggle = document.getElementById('navToggle');
-  const navMenu = document.getElementById('navMenu');
-  if (navToggle) {
-    navToggle.addEventListener('click', () => {
-      navMenu.classList.toggle('open');
-      navToggle.textContent = navMenu.classList.contains('open') ? '✕' : '☰';
+  // Smooth anchors with header compensation.
+  qa('a[href^="#"]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      const id = link.getAttribute('href');
+      if (!id || id === '#' || !id.startsWith('#')) return;
+      const target = q(id);
+      if (!target) return;
+      event.preventDefault();
+      const headerHeight = header?.offsetHeight || 0;
+      const top = target.getBoundingClientRect().top + window.scrollY - headerHeight;
+      window.scrollTo({ top, behavior: reducedMotion ? 'auto' : 'smooth' });
+      history.replaceState(null, '', id);
     });
-    // Cerrar al click en link
-    navMenu.querySelectorAll('a').forEach(a => {
-      a.addEventListener('click', () => {
-        navMenu.classList.remove('open');
-        navToggle.textContent = '☰';
+  });
+
+  // FAQ: keep one open at a time for a cleaner reading rhythm.
+  qa('.faq-list details').forEach((detail) => {
+    detail.addEventListener('toggle', () => {
+      if (!detail.open) return;
+      qa('.faq-list details').forEach((other) => {
+        if (other !== detail) other.open = false;
       });
     });
-  }
+  });
 
-  /* ----------------- COUNTER ANIMATION ----------------- */
-  const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
+  // Plan buttons prefill the corresponding model.
+  const modelSelect = q('#model');
+  qa('[data-plan]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const plan = button.dataset.plan;
+      if (!modelSelect || !plan) return;
+      modelSelect.value = plan;
+    });
+  });
 
-  function animateCounter(el) {
-    const target = parseFloat(el.dataset.target);
-    const duration = 1800;
-    const startTime = performance.now();
+  // Diagnostic form.
+  const form = q('#diagnosticForm');
+  const challenge = q('#challenge');
+  const charCount = q('#charCount');
+  const status = q('#formStatus');
+  const toast = q('#toast');
+  const STORAGE_KEY = 'estudio_creativo_360_briefs_v1';
+  let toastTimer;
 
-    function update(now) {
-      const elapsed = now - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      const eased = easeOutCubic(progress);
-      const value = target * eased;
-
-      // Formatear: enteros sin decimales, decimales si los trae
-      let display;
-      if (Number.isInteger(target)) {
-        display = Math.floor(value).toLocaleString('es-MX');
-      } else {
-        display = value.toFixed(1);
-      }
-      el.textContent = display;
-
-      if (progress < 1) requestAnimationFrame(update);
-      else {
-        // Valor final exacto
-        if (Number.isInteger(target)) {
-          el.textContent = target.toLocaleString('es-MX');
-        } else {
-          el.textContent = target.toFixed(1);
-        }
-      }
-    }
-    requestAnimationFrame(update);
-  }
-
-  /* ----------------- SCROLL REVEAL ----------------- */
-  const reveals = document.querySelectorAll('.reveal');
-  const counters = document.querySelectorAll('.stat-num[data-target]');
-
-  const observerOptions = {
-    threshold: 0.15,
-    rootMargin: '0px 0px -50px 0px'
+  const showToast = (message, kind = 'success') => {
+    if (!toast) return;
+    clearTimeout(toastTimer);
+    toast.textContent = message;
+    toast.className = 'toast show' + (kind === 'error' ? ' error' : '');
+    toastTimer = window.setTimeout(() => { toast.className = 'toast'; }, 4200);
   };
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
+  const setStatus = (message, kind = 'success') => {
+    if (!status) return;
+    status.textContent = message;
+    status.className = 'form-status' + (kind === 'error' ? ' error' : '');
+  };
 
-        // Si es contador, animar
-        if (entry.target.classList.contains('stat-num') ||
-            entry.target.querySelector && entry.target.querySelector('.stat-num')) {
-          const nums = entry.target.classList.contains('stat-num')
-            ? [entry.target]
-            : entry.target.querySelectorAll('.stat-num[data-target]');
-          nums.forEach(num => {
-            if (!num.dataset.animated) {
-              num.dataset.animated = '1';
-              animateCounter(num);
-            }
-          });
-        }
+  const updateCount = () => {
+    if (charCount && challenge) charCount.textContent = String(challenge.value.length);
+  };
+  challenge?.addEventListener('input', updateCount);
+  updateCount();
 
-        observer.unobserve(entry.target);
-      }
-    });
-  }, observerOptions);
+  const selectedCapabilities = () => qa('input[name="capability"]:checked', form).map((input) => input.value);
 
-  reveals.forEach(el => observer.observe(el));
-  counters.forEach(el => observer.observe(el));
+  const validateForm = () => {
+    if (!form) return 'No encontramos el formulario.';
+    const name = q('#name')?.value.trim() || '';
+    const company = q('#company')?.value.trim() || '';
+    const email = q('#email')?.value.trim() || '';
+    const phone = q('#phone')?.value.trim() || '';
+    const model = modelSelect?.value || '';
+    const timeline = q('#timeline')?.value || '';
+    const brief = challenge?.value.trim() || '';
+    const privacy = q('#privacy')?.checked;
 
-  /* ----------------- MAGNETIC BUTTONS ----------------- */
-  const magneticButtons = document.querySelectorAll('.btn-primary, .nav-cta');
-  magneticButtons.forEach(btn => {
-    btn.addEventListener('mousemove', (e) => {
-      const rect = btn.getBoundingClientRect();
-      const x = e.clientX - rect.left - rect.width / 2;
-      const y = e.clientY - rect.top - rect.height / 2;
-      btn.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px)`;
-    });
-    btn.addEventListener('mouseleave', () => {
-      btn.style.transform = '';
-    });
-  });
+    if (name.length < 2) return 'Escribe tu nombre para saber cómo dirigirnos a ti.';
+    if (company.length < 2) return 'Cuéntanos el nombre de tu empresa o proyecto.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return 'Revisa tu email de trabajo.';
+    if (!/^[\d\s+()-]{8,22}$/.test(phone)) return 'Revisa tu WhatsApp e incluye lada.';
+    if (selectedCapabilities().length === 0) return 'Selecciona al menos una capacidad o “No estoy seguro”.';
+    if (!model) return 'Selecciona el modelo de trabajo que más se aproxima.';
+    if (!timeline) return 'Indica cuándo te gustaría empezar.';
+    if (brief.length < 20) return 'Danos un poco más de contexto: mínimo 20 caracteres.';
+    if (!privacy) return 'Necesitamos tu aceptación del aviso de privacidad.';
+    return '';
+  };
 
-  /* ----------------- SMOOTH SCROLL ----------------- */
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function(e) {
-      const target = document.querySelector(this.getAttribute('href'));
-      if (target) {
-        e.preventDefault();
-        const offset = 80;
-        const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
-        window.scrollTo({ top, behavior: 'smooth' });
-      }
-    });
-  });
-
-  /* ----------------- TOAST ----------------- */
-  const toast = document.getElementById('toast');
-  function showToast(msg, type = '') {
-    if (!toast) return;
-    toast.textContent = (type === 'success' ? '✓ ' : type === 'error' ? '⚠ ' : '') + msg;
-    toast.className = 'toast show ' + type;
-    clearTimeout(showToast._t);
-    showToast._t = setTimeout(() => {
-      toast.classList.remove('show');
-    }, 3500);
-  }
-
-  // Expose para el form handler
-  window.showToast = showToast;
-
-  /* ----------------- CONSOLE EASTER EGG ----------------- */
-  console.log(
-    '%c🧮 PLANESCOFI S.C. %c· Asesoría fiscal y contable',
-    'color:#0066ff;font-weight:900;font-size:18px',
-    'color:#9aa3b8;font-size:14px'
-  );
-  console.log(
-    '%cSitio construido por AGUITECH 🚀',
-    'color:#00d4ff;font-size:12px'
-  );
-})();
-
-/* ----------------- FORM HANDLER (global) ----------------- */
-function submitContact(event) {
-  event.preventDefault();
-  const form = event.target;
-  const name = document.getElementById('name').value.trim();
-  const email = document.getElementById('email').value.trim();
-  const phone = document.getElementById('phone').value.trim();
-  const company = document.getElementById('company').value.trim();
-  const service = document.getElementById('service').value;
-  const message = document.getElementById('message').value.trim();
-
-  // Validación
-  if (!name || !email) {
-    window.showToast('Por favor completa tu nombre y email.', 'error');
-    return false;
-  }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    window.showToast('Email inválido, revísalo.', 'error');
-    return false;
-  }
-
-  // Construir mensaje pre-llenado para WhatsApp (opcional, no lo enviamos automático)
-  const waText = encodeURIComponent(
-    `Hola PLANESCOFI! 👋\n\n` +
-    `Nombre: ${name}\n` +
-    `${company ? `Empresa: ${company}\n` : ''}` +
-    `Email: ${email}\n` +
-    `${phone ? `Teléfono: ${phone}\n` : ''}` +
-    `Servicio: ${service}\n` +
-    `${message ? `Mensaje: ${message}\n` : ''}` +
-    `\nMe interesa agendar una asesoría gratuita.`
-  );
-
-  // Construir mailto fallback
-  const subject = encodeURIComponent(`Solicitud de asesoría — ${name}`);
-  const body = encodeURIComponent(
-    `Nombre: ${name}\nEmpresa: ${company || '(no indicada)'}\n` +
-    `Email: ${email}\nTeléfono: ${phone || '(no indicado)'}\n` +
-    `Servicio: ${service}\n\nMensaje:\n${message || '(sin mensaje)'}`
-  );
-
-  // Intentar abrir WhatsApp Web con el mensaje pre-llenado
-  const waUrl = `https://wa.me/?text=${waText}`;
-
-  // Guardar copia local (para debug)
-  try {
-    const submissions = JSON.parse(localStorage.getItem('planescofi_contacts') || '[]');
-    submissions.push({
-      timestamp: new Date().toISOString(),
-      name, email, phone, company, service, message
-    });
-    localStorage.setItem('planescofi_contacts', JSON.stringify(submissions));
-  } catch(e) {}
-
-  // Mostrar toast de éxito y abrir WhatsApp
-  window.showToast('¡Solicitud enviada! Abriendo WhatsApp para confirmar.', 'success');
-
-  setTimeout(() => {
-    const win = window.open(waUrl, '_blank');
-    if (!win) {
-      // Si popup bloqueado, abrir mailto
-      window.location.href = `mailto:contacto@planescofi.com.mx?subject=${subject}&body=${body}`;
+  const saveBriefLocally = (brief) => {
+    try {
+      const current = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      current.push(brief);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(current.slice(-10)));
+    } catch (error) {
+      // Storage can be blocked by browser privacy settings; sending still works.
     }
-    form.reset();
-  }, 800);
+  };
 
-  return false;
-}
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const error = validateForm();
+    if (error) {
+      setStatus(error, 'error');
+      showToast(error, 'error');
+      const invalid = q(':invalid', form);
+      if (invalid && typeof invalid.focus === 'function') invalid.focus();
+      return;
+    }
+
+    const brief = {
+      timestamp: new Date().toISOString(),
+      name: q('#name').value.trim(),
+      company: q('#company').value.trim(),
+      email: q('#email').value.trim(),
+      phone: q('#phone').value.trim(),
+      capabilities: selectedCapabilities(),
+      model: modelSelect.value,
+      timeline: q('#timeline').value,
+      challenge: challenge.value.trim()
+    };
+
+    const lines = [
+      'Hola Estudio Creativo 360, quiero solicitar un diagnóstico.',
+      '',
+      'Nombre: ' + brief.name,
+      'Empresa: ' + brief.company,
+      'Email: ' + brief.email,
+      'WhatsApp: ' + brief.phone,
+      'Capacidades: ' + brief.capabilities.join(', '),
+      'Modelo: ' + brief.model,
+      'Horizonte: ' + brief.timeline,
+      '',
+      'Reto:',
+      brief.challenge
+    ];
+    const url = baseWhatsApp + '?text=' + encodeURIComponent(lines.join('\n'));
+
+    saveBriefLocally(brief);
+    setStatus('Brief listo. Abrimos WhatsApp para que confirmes el envío.');
+    showToast('Brief listo. Continúa en WhatsApp.');
+
+    const popup = window.open(url, '_blank', 'noopener,noreferrer');
+    if (!popup) window.location.href = url;
+  });
+})();

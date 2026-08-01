@@ -1,724 +1,591 @@
-<!DOCTYPE html>
-<html lang="es">
+<!doctype html>
+<html lang="es-MX">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Estudio Creativo 360 · Agencia de Marketing by aguitech</title>
-<meta name="description" content="Agencia de marketing 360 con diferenciador único: consultora de software y sistemas complejos. Estrategia, diseño, contenido, ads y plataformas custom para tu marca.">
-<meta name="keywords" content="agencia marketing, marketing 360, consultora software, sistemas complejos, estrategia digital, diseño, contenido, ads, aguitech">
-<meta name="author" content="Estudio Creativo 360 by aguitech">
-<meta property="og:title" content="Estudio Creativo 360 · Marketing + Software">
-<meta property="og:description" content="La única agencia que combina creatividad publicitaria con ingeniería de software. Sistemas complejos hechos a la medida.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://aguitech.github.io/estudio-creativo-360/">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23ff006e'/%3E%3Ctext x='50' y='65' font-family='Arial' font-size='52' font-weight='900' text-anchor='middle' fill='white'%3EE%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estudio Creativo 360 by aguitech | Marketing, software y sistemas</title>
+  <meta name="description" content="Agencia creativa y consultora de software. Estrategia, branding, contenido, performance, IA, automatización y sistemas complejos en un solo equipo.">
+  <meta name="keywords" content="agencia de marketing, estudio creativo, consultoría de software, automatización, branding, performance, inteligencia artificial, desarrollo a medida, México">
+  <meta name="author" content="Estudio Creativo 360 by aguitech">
+  <meta name="theme-color" content="#090909">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://aguitech.github.io/estudio-creativo-360/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="Estudio Creativo 360 by aguitech">
+  <meta property="og:description" content="Diseñamos la marca y construimos el sistema que la hace crecer.">
+  <meta property="og:url" content="https://aguitech.github.io/estudio-creativo-360/">
+  <meta property="og:image" content="https://aguitech.github.io/estudio-creativo-360/assets/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Estudio Creativo 360: creatividad que atrae, sistemas que convierten">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Estudio Creativo 360 by aguitech">
+  <meta name="twitter:description" content="Creatividad que atrae. Sistemas que convierten.">
+  <meta name="twitter:image" content="https://aguitech.github.io/estudio-creativo-360/assets/og-cover.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Estudio Creativo 360 by aguitech",
+    "url": "https://aguitech.github.io/estudio-creativo-360/",
+    "image": "https://aguitech.github.io/estudio-creativo-360/assets/images/hero-creative-system.webp",
+    "description": "Agencia creativa y consultora de software especializada en estrategia, marketing, productos digitales, automatización y sistemas complejos.",
+    "areaServed": ["MX", "Latin America"],
+    "parentOrganization": {
+      "@type": "Organization",
+      "name": "aguitech",
+      "url": "https://aguitech.com/"
+    },
+    "knowsAbout": ["Brand strategy", "Digital marketing", "Software development", "Artificial intelligence", "Business automation", "Data analytics"]
+  }
+  </script>
 </head>
 <body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <div class="noise" aria-hidden="true"></div>
 
-<!-- =============== NAVBAR =============== -->
-<nav class="navbar" id="navbar">
-  <div class="nav-container">
-    <a href="#hero" class="nav-brand">
-      <div class="brand-logo">E</div>
-      <div class="brand-text">
-        <strong>Estudio Creativo 360</strong>
-        <span>by aguitech</span>
-      </div>
-    </a>
-    <ul class="nav-menu" id="navMenu">
-      <li><a href="#about">Nosotros</a></li>
-      <li><a href="#services">Servicios</a></li>
-      <li><a href="#differentiator">Diferenciador</a></li>
-      <li><a href="#process">Proceso</a></li>
-      <li><a href="#cases">Casos</a></li>
-      <li><a href="#contact">Contacto</a></li>
-    </ul>
-    <a href="#contact" class="nav-cta">Cotizar proyecto</a>
-    <button class="nav-toggle" id="navToggle" aria-label="Menú">☰</button>
-  </div>
-</nav>
-
-<!-- =============== HERO =============== -->
-<section class="hero" id="hero">
-  <div class="hero-bg">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-    <div class="grid-pattern"></div>
-  </div>
-
-  <div class="hero-content">
-    <div class="hero-chip">
-      <span class="hero-chip-dot"></span>
-      Marketing 360 · Software · Sistemas complejos
-    </div>
-
-    <h1 class="hero-title">
-      La agencia de marketing<br>
-      que también <span class="grad-text">construye el software</span><br>
-      que tu <span class="grad-text-2">marca necesita</span>
-    </h1>
-
-    <p class="hero-subtitle">
-      No somos una agencia creativa convencional. <strong>Somos consultores de software
-      y sistemas complejos</strong> que hacen marketing. Estrategia + diseño + contenido +
-      plataformas custom — todo hecho a la medida de tu negocio.
-    </p>
-
-    <div class="hero-cta">
-      <a href="#contact" class="btn btn-primary">
-        Cotizar proyecto 360
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="#inicio" aria-label="Estudio Creativo 360, inicio">
+        <span class="brand-mark" aria-hidden="true"><span>360</span><i></i></span>
+        <span class="brand-copy">
+          <strong>ESTUDIO CREATIVO</strong>
+          <small>BY AGUITECH</small>
+        </span>
       </a>
-      <a href="#differentiator" class="btn btn-ghost">Ver diferenciador ↓</a>
+
+      <nav class="desktop-nav" aria-label="Navegación principal">
+        <a href="#capacidades">Capacidades</a>
+        <a href="#sistema">El sistema</a>
+        <a href="#metodo">Método</a>
+        <a href="#trabajo">Trabajo</a>
+        <a href="#planes">Modelos</a>
+      </nav>
+
+      <a class="header-cta" href="#contacto">Iniciar proyecto <span aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-controls="mobileMenu" aria-expanded="false" aria-label="Abrir menú">
+        <span></span><span></span>
+      </button>
     </div>
 
-    <div class="hero-stats">
-      <div class="stat">
-        <div class="stat-num" data-target="15">0</div>
-        <div class="stat-suffix">+ años</div>
-        <div class="stat-label">de experiencia</div>
-      </div>
-      <div class="stat-sep"></div>
-      <div class="stat">
-        <div class="stat-num" data-target="120">0</div>
-        <div class="stat-suffix">+</div>
-        <div class="stat-label">proyectos entregados</div>
-      </div>
-      <div class="stat-sep"></div>
-      <div class="stat">
-        <div class="stat-num" data-target="40">0</div>
-        <div class="stat-suffix">+</div>
-        <div class="stat-label">marcas atendidas</div>
-      </div>
-      <div class="stat-sep"></div>
-      <div class="stat">
-        <div class="stat-num" data-target="100">0</div>
-        <div class="stat-suffix">%</div>
-        <div class="stat-label">soluciones custom</div>
-      </div>
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <nav aria-label="Navegación móvil">
+        <a href="#capacidades"><span>01</span> Capacidades</a>
+        <a href="#sistema"><span>02</span> El sistema</a>
+        <a href="#metodo"><span>03</span> Método</a>
+        <a href="#trabajo"><span>04</span> Trabajo</a>
+        <a href="#planes"><span>05</span> Modelos</a>
+        <a class="mobile-menu-cta" href="#contacto">Hablemos de tu proyecto ↗</a>
+      </nav>
     </div>
-  </div>
-</section>
+  </header>
 
-<!-- =============== MARQUEE =============== -->
-<div class="marquee">
-  <div class="marquee-track">
-    <span>★ Estrategia 360</span>
-    <span>★ Branding & Identidad</span>
-    <span>★ Contenido & Social Media</span>
-    <span>★ Performance & Ads</span>
-    <span>★ Sitios Web & E-commerce</span>
-    <span>★ Software a la medida</span>
-    <span>★ Sistemas complejos</span>
-    <span>★ Automatización & IA</span>
-    <span>★ Producción audiovisual</span>
-    <span>★ Consultoría tecnológica</span>
-    <span>★ Estrategia 360</span>
-    <span>★ Branding & Identidad</span>
-    <span>★ Contenido & Social Media</span>
-    <span>★ Performance & Ads</span>
-    <span>★ Sitios Web & E-commerce</span>
-    <span>★ Software a la medida</span>
-    <span>★ Sistemas complejos</span>
-    <span>★ Automatización & IA</span>
-    <span>★ Producción audiovisual</span>
-    <span>★ Consultoría tecnológica</span>
-  </div>
-</div>
-
-<!-- =============== ABOUT =============== -->
-<section class="section" id="about">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-tag">Sobre nosotros</span>
-      <h2 class="section-title">Una agencia que<br><span class="grad-text">piensa como empresa de software</span></h2>
-      <p class="section-lead">
-        Estudio Creativo 360 by aguitech nace de una necesidad real: las marcas
-        modernas no solo necesitan creatividad, necesitan <strong>plataformas,
-        automatizaciones y software a la medida</strong> para operar a escala.
-        Fusionamos estrategia publicitaria con ingeniería de software.
-      </p>
-    </div>
-
-    <div class="about-grid">
-      <div class="glass-card about-card reveal">
-        <div class="card-icon icon-blue">🚀</div>
-        <h3>Nuestra historia</h3>
-        <p>
-          Después de más de 15 años construyendo marcas y desarrollando software
-          para empresas en México y LATAM, vimos que la frontera entre
-          marketing y tecnología se había diluido. Decidimos romperla.
-        </p>
-        <ul class="about-list">
-          <li>✓ Fundada como brazo creativo de aguitech</li>
-          <li>✓ Equipo multidisciplinario (diseño + código)</li>
-          <li>✓ Operación 100% remota con base en CDMX</li>
-          <li>✓ Metodología híbrida creativo-tecnológica</li>
-        </ul>
-      </div>
-
-      <div class="glass-card about-card reveal">
-        <div class="card-icon icon-purple">🧠</div>
-        <h3>Nuestra visión</h3>
-        <p>
-          Ser la agencia que las marcas llaman cuando necesitan <strong>más que
-          una campaña</strong>: necesitan una plataforma, un sistema, una solución
-          de software que sostenga su crecimiento.
-        </p>
-        <p style="margin-top: 1rem;">
-          Cada proyecto es un <strong>sistema complejo</strong>: combinamos estrategia,
-          creatividad y tecnología para construir cosas que solo nosotros podemos hacer.
-        </p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- =============== SERVICES =============== -->
-<section class="section section-alt" id="services">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-tag">Servicios 360</span>
-      <h2 class="section-title">Marketing tradicional<br>+ <span class="grad-text">ingeniería de software</span></h2>
-      <p class="section-lead">
-        Servicios diseñados para marcas que entienden que en 2026 la
-        diferenciación no está en el post bonito: está en la plataforma
-        que opera detrás. Cubrimos todo el ciclo, de la idea al deploy.
-      </p>
-    </div>
-
-    <div class="services-grid">
-      <article class="glass-card service-card reveal">
-        <div class="service-num">01</div>
-        <div class="card-icon icon-blue">🎯</div>
-        <h3>Estrategia 360</h3>
-        <p>
-          Investigación de mercado, estrategia de marca, plan de medios,
-          funnel de conversión y KPIs. <strong>Hoja de ruta clara</strong>
-          antes de ejecutar cualquier campaña.
-        </p>
-        <ul class="service-points">
-          <li>Auditoría de marca y competencia</li>
-          <li>Plan estratégico trimestral</li>
-          <li>Definición de KPIs y OKRs</li>
-          <li>Reporting mensual ejecutivo</li>
-        </ul>
-      </article>
-
-      <article class="glass-card service-card reveal">
-        <div class="service-num">02</div>
-        <div class="card-icon icon-red">🎨</div>
-        <h3>Branding & Diseño</h3>
-        <p>
-          Identidad visual, manual de marca, sistemas de diseño, packaging,
-          material POP. Trabajamos con sistemas escalables, no con logos sueltos.
-        </p>
-        <ul class="service-points">
-          <li>Logotipo y sistema visual</li>
-          <li>Manual de marca completo</li>
-          <li>Diseño editorial y packaging</li>
-          <li>Sistemas de diseño (Figma libraries)</li>
-        </ul>
-      </article>
-
-      <article class="glass-card service-card reveal">
-        <div class="service-num">03</div>
-        <div class="card-icon icon-green">📱</div>
-        <h3>Contenido & Social Media</h3>
-        <p>
-          Estrategia editorial, producción fotográfica y de video, community
-          management, influencer marketing. Contenido con <strong>calidad de
-          estudio y métricas de performance</strong>.
-        </p>
-        <ul class="service-points">
-          <li>Plan editorial mensual</li>
-          <li>Producción foto y video</li>
-          <li>Community management</li>
-          <li>Campañas con influencers</li>
-        </ul>
-      </article>
-
-      <article class="glass-card service-card reveal">
-        <div class="service-num">04</div>
-        <div class="card-icon icon-purple">💻</div>
-        <h3>Software a la Medida</h3>
-        <p>
-          <strong>Nuestro diferenciador.</strong> Web apps, e-commerce,
-          dashboards, CRM, ERPs ligeros, integraciones. No usamos plantillas —
-          construimos <strong>sistemas complejos</strong> para resolver problemas reales.
-        </p>
-        <ul class="service-points">
-          <li>Web apps y plataformas SaaS</li>
-          <li>E-commerce headless</li>
-          <li>APIs e integraciones</li>
-          <li>Dashboards y BI</li>
-        </ul>
-      </article>
-
-      <article class="glass-card service-card reveal">
-        <div class="service-num">05</div>
-        <div class="card-icon icon-yellow">📈</div>
-        <h3>Performance & Ads</h3>
-        <p>
-          Campañas en Google Ads, Meta Ads, TikTok, LinkedIn. Optimización
-          continua basada en datos. Atribución multi-canal y remarketing
-          inteligente.
-        </p>
-        <ul class="service-points">
-          <li>Google / Meta / TikTok Ads</li>
-          <li>Optimización continua</li>
-          <li>Atribución multi-canal</li>
-          <li>Reportes de ROAS</li>
-        </ul>
-      </article>
-
-      <article class="glass-card service-card reveal">
-        <div class="service-num">06</div>
-        <div class="card-icon icon-blue">🤖</div>
-        <h3>Automatización & IA</h3>
-        <p>
-          Workflows automatizados, agentes IA, chatbots, generación de
-          contenido con AI. <strong>Stack tecnológico de frontera</strong>
-          aplicado a la operación de tu marca.
-        </p>
-        <ul class="service-points">
-          <li>Agentes IA a la medida</li>
-          <li>Chatbots WhatsApp / Web</li>
-          <li>Generación de contenido con AI</li>
-          <li>Automatización de marketing</li>
-        </ul>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- =============== DIFFERENTIATOR =============== -->
-<section class="section" id="differentiator">
-  <div class="container">
-    <div class="diff-wrapper">
-      <div class="diff-content reveal">
-        <span class="section-tag">Nuestro diferenciador</span>
-        <h2 class="section-title">La única agencia mexicana que<br><span class="grad-text">piensa como consultora de software</span></h2>
-        <p style="color: var(--text-2); font-size: 1.1rem; line-height: 1.7;">
-          Las agencias tradicionales contratan freelancers o subcontratan el
-          desarrollo. <strong>Nosotros lo construimos in-house.</strong> El mismo
-          equipo que diseña tu marca construye el sistema que la sostiene.
-          <strong>Si no existe en el mercado, lo creamos.</strong>
-        </p>
-
-        <div class="diff-features">
-          <div class="diff-feature">
-            <div class="diff-feature-icon">⚡</div>
-            <div>
-              <h4>Velocidad de ejecución</h4>
-              <p>Sin subcontrataciones. Diseño y código viven bajo el mismo techo.</p>
-            </div>
+  <main id="contenido">
+    <section class="hero" id="inicio">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow reveal"><span class="eyebrow-dot"></span> Agencia creativa × consultora de software</p>
+          <h1 class="reveal" data-delay="1">
+            Tu marketing no necesita más piezas.
+            <span>Necesita un sistema.</span>
+          </h1>
+          <p class="hero-lede reveal" data-delay="2">Estrategia, branding, contenido, performance, software, IA y automatización. Un solo equipo conecta lo que tu marca dice, vende y opera.</p>
+          <div class="hero-actions reveal" data-delay="3">
+            <a class="btn btn-primary" href="#contacto">Solicitar diagnóstico <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-ghost" href="#capacidades">Ver capacidades <span aria-hidden="true">↓</span></a>
           </div>
-          <div class="diff-feature">
-            <div class="diff-feature-icon">🧩</div>
-            <div>
-              <h4>Sistemas complejos</h4>
-              <p>Arquitecturas reales, no demos. Bases de datos, APIs, integraciones.</p>
-            </div>
-          </div>
-          <div class="diff-feature">
-            <div class="diff-feature-icon">🔒</div>
-            <div>
-              <h4>Propiedad intelectual</h4>
-              <p>Todo el código que escribimos es tuyo. Sin vendor lock-in.</p>
-            </div>
-          </div>
-          <div class="diff-feature">
-            <div class="diff-feature-icon">🌐</div>
-            <div>
-              <h4>Stack moderno</h4>
-              <p>React, Next.js, Node, Python, IA. Lo último en producción real.</p>
+          <p class="hero-note reveal" data-delay="3"><span>Diagnóstico 360</span> · Sin pitch genérico · Con mapa de oportunidades</p>
+        </div>
+
+        <div class="hero-visual reveal" data-delay="2" aria-label="Visual abstracto que representa creatividad, datos y software conectados">
+          <div class="visual-frame">
+            <img src="assets/images/hero-creative-system.webp" width="1024" height="1024" alt="Estructura tridimensional roja y azul que representa un sistema creativo conectado" fetchpriority="high">
+            <div class="visual-shade"></div>
+            <span class="visual-tag tag-brand">BRAND</span>
+            <span class="visual-tag tag-growth">GROWTH</span>
+            <span class="visual-tag tag-code">SOFTWARE</span>
+            <span class="visual-tag tag-data">DATA</span>
+            <div class="visual-axis axis-x"></div>
+            <div class="visual-axis axis-y"></div>
+            <div class="visual-meta">
+              <span>EC360 / SYSTEM MAP 001</span>
+              <span>19.4326° N</span>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="diff-visual reveal">
-        <div class="diff-badge">
-          <div class="diff-badge-ring"></div>
-          <div class="diff-badge-content">
-            <div class="diff-badge-num">360°</div>
-            <div class="diff-badge-text">MARKETING<br>+<br>SOFTWARE</div>
+      <div class="proof-strip reveal">
+        <div class="proof-item">
+          <strong>360°</strong>
+          <span>Estrategia + ejecución + tecnología</span>
+        </div>
+        <div class="proof-item">
+          <strong>Desde 2009</strong>
+          <span>Construyendo experiencias digitales</span>
+        </div>
+        <div class="proof-item">
+          <strong>1 equipo</strong>
+          <span>De la idea al backend</span>
+        </div>
+        <div class="proof-item">
+          <strong>Tu código</strong>
+          <span>Propiedad y documentación para tu empresa</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="capability-marquee" aria-label="Capacidades principales">
+      <div class="marquee-track">
+        <span>ESTRATEGIA</span><i></i><span>BRANDING</span><i></i><span>CONTENIDO</span><i></i><span>PERFORMANCE</span><i></i><span>UX/UI</span><i></i><span>SOFTWARE</span><i></i><span>IA</span><i></i><span>AUTOMATIZACIÓN</span><i></i><span>DATOS</span><i></i>
+        <span aria-hidden="true">ESTRATEGIA</span><i aria-hidden="true"></i><span aria-hidden="true">BRANDING</span><i aria-hidden="true"></i><span aria-hidden="true">CONTENIDO</span><i aria-hidden="true"></i><span aria-hidden="true">PERFORMANCE</span><i aria-hidden="true"></i><span aria-hidden="true">UX/UI</span><i aria-hidden="true"></i><span aria-hidden="true">SOFTWARE</span><i aria-hidden="true"></i><span aria-hidden="true">IA</span><i aria-hidden="true"></i><span aria-hidden="true">AUTOMATIZACIÓN</span><i aria-hidden="true"></i><span aria-hidden="true">DATOS</span><i aria-hidden="true"></i>
+      </div>
+    </div>
+
+    <section class="manifesto section-light" id="manifiesto">
+      <div class="section-shell manifesto-grid">
+        <div class="section-index reveal">
+          <span>01</span>
+          <p>EL PUNTO DE VISTA</p>
+        </div>
+        <div class="manifesto-copy">
+          <p class="big-statement reveal">Una campaña puede traer atención. <em>Un sistema convierte esa atención en negocio.</em></p>
+          <div class="manifesto-columns reveal">
+            <p>La mayoría de las agencias termina cuando publica la campaña. Nosotros seguimos hasta el CRM, la automatización, el dashboard y el software que sostiene la operación.</p>
+            <p>Estudio Creativo 360 by aguitech une dos mundos que normalmente trabajan separados: el pensamiento creativo y la ingeniería de sistemas complejos.</p>
           </div>
         </div>
-        <div class="diff-shadow"></div>
       </div>
-    </div>
-  </div>
-</section>
 
-<!-- =============== PROCESS =============== -->
-<section class="section section-alt" id="process">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-tag">Cómo trabajamos</span>
-      <h2 class="section-title">Un proceso simple,<br><span class="grad-text">resultados extraordinarios</span></h2>
-      <p class="section-lead">
-        Cada proyecto pasa por un proceso estructurado que combina descubrimiento,
-        estrategia, diseño y desarrollo. Sin pasos muertos, sin cajas negras.
-      </p>
-    </div>
-
-    <div class="process-grid">
-      <div class="process-step reveal">
-        <div class="process-num">01</div>
-        <h3>Descubrimiento</h3>
-        <p>Reunión inicial sin costo para entender tu marca, tus retos y tus metas. Levantamiento técnico.</p>
-        <div class="process-time">⏱ 1 semana</div>
+      <div class="system-line-wrap reveal" aria-label="Flujo de un sistema de crecimiento">
+        <div class="system-line">
+          <div class="system-node"><span>01</span><strong>IDEA</strong><small>Estrategia</small></div>
+          <div class="system-connector"><i></i></div>
+          <div class="system-node"><span>02</span><strong>MENSAJE</strong><small>Marca + contenido</small></div>
+          <div class="system-connector"><i></i></div>
+          <div class="system-node"><span>03</span><strong>DEMANDA</strong><small>Campañas</small></div>
+          <div class="system-connector"><i></i></div>
+          <div class="system-node"><span>04</span><strong>OPERACIÓN</strong><small>Software + IA</small></div>
+          <div class="system-connector"><i></i></div>
+          <div class="system-node active"><span>05</span><strong>CRECIMIENTO</strong><small>Datos + iteración</small></div>
+        </div>
       </div>
-      <div class="process-arrow">→</div>
-      <div class="process-step reveal">
-        <div class="process-num">02</div>
-        <h3>Estrategia 360</h3>
-        <p>Plan integrado de marketing + roadmap técnico. Alcance, plazos, inversión y KPIs claros.</p>
-        <div class="process-time">⏱ 2 semanas</div>
-      </div>
-      <div class="process-arrow">→</div>
-      <div class="process-step reveal">
-        <div class="process-num">03</div>
-        <h3>Diseño + Desarrollo</h3>
-        <p>Sprints semanales con demos. Diseño visual, contenido, plataforma, integraciones y ads.</p>
-        <div class="process-time">⏱ 4–8 semanas</div>
-      </div>
-      <div class="process-arrow">→</div>
-      <div class="process-step reveal">
-        <div class="process-num">04</div>
-        <h3>Operación + Evolución</h3>
-        <p>Lanzamiento, monitoreo, optimización continua y soporte permanente. Tu marca nunca se detiene.</p>
-        <div class="process-time">⏱ Continuo</div>
-      </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<!-- =============== CASES =============== -->
-<section class="section" id="cases">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-tag">Casos de éxito</span>
-      <h2 class="section-title">Proyectos donde<br><span class="grad-text">marketing y software convergen</span></h2>
-      <p class="section-lead">
-        Cada caso es un sistema: combinamos branding, plataformas, contenido
-        y performance. Resultados medibles, no likes.
-      </p>
-    </div>
-
-    <div class="services-grid">
-      <article class="glass-card service-card reveal">
-        <div class="service-num">01</div>
-        <div class="card-icon icon-blue">🛒</div>
-        <h3>E-commerce Headless</h3>
-        <p>
-          Plataforma de comercio electrónico con CMS personalizado,
-          integraciones de pago, ERP y logística. +180% en conversión.
-        </p>
-        <ul class="service-points">
-          <li>Next.js + Stripe + ERP custom</li>
-          <li>Catálogo de 5,000+ SKUs</li>
-          <li>Panel admin a la medida</li>
-          <li>180% más conversión</li>
-        </ul>
-      </article>
-
-      <article class="glass-card service-card reveal">
-        <div class="service-num">02</div>
-        <div class="card-icon icon-red">📊</div>
-        <h3>CRM Inmobiliario</h3>
-        <p>
-          Sistema interno para gestión de leads, seguimiento comercial y
-          reportes en tiempo real. Reemplazo de tres herramientas separadas.
-        </p>
-        <ul class="service-points">
-          <li>Pipeline visual drag & drop</li>
-          <li>Reportes ejecutivos en vivo</li>
-          <li>Integración con WhatsApp Business</li>
-          <li>300% más velocidad de seguimiento</li>
-        </ul>
-      </article>
-
-      <article class="glass-card service-card reveal">
-        <div class="service-num">03</div>
-        <div class="card-icon icon-green">🏥</div>
-        <h3>Plataforma Médica</h3>
-        <p>
-          Sistema de agendamiento de citas, expediente clínico electrónico
-          y telemedicina. Cumple con normativa mexicana de salud.
-        </p>
-        <ul class="service-points">
-          <li>Agenda con disponibilidad en vivo</li>
-          <li>Expediente clínico encriptado</li>
-          <li>Videoconsulta integrada</li>
-          <li>App móvil + web responsive</li>
-        </ul>
-      </article>
-
-      <article class="glass-card service-card reveal">
-        <div class="service-num">04</div>
-        <div class="card-icon icon-purple">🎓</div>
-        <h3>LMS Corporativo</h3>
-        <p>
-          Plataforma de aprendizaje con cursos, evaluaciones, certificaciones
-          y dashboard de progreso. Para empresa con 1,200 empleados.
-        </p>
-        <ul class="service-points">
-          <li>Editor de cursos drag & drop</li>
-          <li>Evaluaciones automáticas</li>
-          <li>Certificados PDF personalizados</li>
-          <li>Tracking de progreso por equipo</li>
-        </ul>
-      </article>
-
-      <article class="glass-card service-card reveal">
-        <div class="service-num">05</div>
-        <div class="card-icon icon-yellow">🤖</div>
-        <h3>Agente IA WhatsApp</h3>
-        <p>
-          Bot conversacional para e-commerce que responde consultas, toma
-          pedidos y procesa pagos vía WhatsApp Business API.
-        </p>
-        <ul class="service-points">
-          <li>Integración con Evolution API</li>
-          <li>Reconocimiento de intención con LLM</li>
-          <li>Pasarela de pago in-chat</li>
-          <li>85% de tickets resueltos sin humano</li>
-        </ul>
-      </article>
-
-      <article class="glass-card service-card reveal">
-        <div class="service-num">06</div>
-        <div class="card-icon icon-blue">📰</div>
-        <h3>Portal de Contenido IA</h3>
-        <p>
-          Generador automático de artículos con IA, publicación multicanal
-          y SEO automatizado. 500+ posts generados en piloto de 3 meses.
-        </p>
-        <ul class="service-points">
-          <li>Generación con LLM + revisión humana</li>
-          <li>Publicación en web + redes</li>
-          <li>SEO automatizado on-page</li>
-          <li>Tráfico orgánico +250%</li>
-        </ul>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- =============== VALUES =============== -->
-<section class="section section-alt" id="values">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-tag">Nuestros valores</span>
-      <h2 class="section-title">Lo que nos define<br>como <span class="grad-text">agencia</span></h2>
-    </div>
-
-    <div class="values-grid">
-      <div class="glass-card value-card reveal">
-        <div class="value-icon">🧠</div>
-        <h3>Primero ingeniería</h3>
-        <p>Antes de un post bonito, una arquitectura sólida. El código sostiene la creatividad.</p>
-      </div>
-      <div class="glass-card value-card reveal">
-        <div class="value-icon">🪟</div>
-        <h3>Transparencia total</h3>
-        <p>Acceso a repos, dashboards y reportes. Sabes exactamente qué pasa con tu proyecto.</p>
-      </div>
-      <div class="glass-card value-card reveal">
-        <div class="value-icon">🎯</div>
-        <h3>Resultados medibles</h3>
-        <p>No likes, ROAS, CAC, LTV, MRR, conversión. Métricas reales de negocio.</p>
-      </div>
-      <div class="glass-card value-card reveal">
-        <div class="value-icon">⚡</div>
-        <h3>Velocidad brutal</h3>
-        <p>Sprints semanales con demos. Sin esperas de meses. Iteramos con el mercado.</p>
-      </div>
-      <div class="glass-card value-card reveal">
-        <div class="value-icon">🤝</div>
-        <h3>Socios, no proveedores</h3>
-        <p>Nos involucramos en tu negocio como si fuera nuestro. Tu éxito es nuestro KPI.</p>
-      </div>
-      <div class="glass-card value-card reveal">
-        <div class="value-icon">🚀</div>
-        <h3>Visión de frontera</h3>
-        <p>Adoptamos IA, automatizaciones y nuevas plataformas antes que la competencia.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- =============== STATS BAND =============== -->
-<section class="stats-band">
-  <div class="container stats-band-inner">
-    <div class="band-stat reveal">
-      <div class="band-stat-icon">🏢</div>
-      <div class="band-stat-num">2010</div>
-      <div class="band-stat-label">Año de fundación</div>
-    </div>
-    <div class="band-stat reveal">
-      <div class="band-stat-icon">🌎</div>
-      <div class="band-stat-num">100%</div>
-      <div class="band-stat-label">Operación remota</div>
-    </div>
-    <div class="band-stat reveal">
-      <div class="band-stat-icon">💻</div>
-      <div class="band-stat-num">15+</div>
-      <div class="band-stat-label">Stack technologies</div>
-    </div>
-    <div class="band-stat reveal">
-      <div class="band-stat-icon">🏅</div>
-      <div class="band-stat-num">AGUI</div>
-      <div class="band-stat-label">Powered by aguitech</div>
-    </div>
-  </div>
-</section>
-
-<!-- =============== CONTACT =============== -->
-<section class="section section-alt" id="contact">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-tag">Hablemos</span>
-      <h2 class="section-title">Cotiza tu proyecto 360<br><span class="grad-text">sin compromiso</span></h2>
-      <p class="section-lead">
-        Cuéntanos sobre tu marca. Te respondemos en menos de 24 horas hábiles
-        con una propuesta clara, alcance definido y presupuesto transparente.
-      </p>
-    </div>
-
-    <div class="contact-grid">
-      <div class="contact-info reveal">
-        <div class="contact-item">
-          <div class="contact-item-icon">📍</div>
+    <section class="capabilities section-dark" id="capacidades">
+      <div class="section-shell">
+        <div class="section-head reveal">
+          <div class="section-index dark-index"><span>02</span><p>CAPACIDADES</p></div>
           <div>
-            <h4>Oficina</h4>
-            <p>Ciudad de México, México<br>Atención presencial y remota</p>
+            <p class="kicker">De la narrativa a la infraestructura</p>
+            <h2>Cinco disciplinas.<br><span>Una sola arquitectura.</span></h2>
           </div>
+          <p class="section-intro">Entramos donde está el cuello de botella: percepción, adquisición, conversión, operación o tecnología.</p>
         </div>
-        <div class="contact-item">
-          <div class="contact-item-icon">⏰</div>
-          <div>
-            <h4>Horario</h4>
-            <p>Lunes a Viernes · 9:00–19:00<br>Sábados · 10:00–14:00</p>
-          </div>
-        </div>
-        <div class="contact-item">
-          <div class="contact-item-icon">💬</div>
-          <div>
-            <h4>Slack & Teams</h4>
-            <p>Canal dedicado para clientes activos<br>con SLA garantizado</p>
-          </div>
-        </div>
-        <div class="contact-item">
-          <div class="contact-item-icon">🔧</div>
-          <div>
-            <h4>Construido por</h4>
-            <p><strong>AGUITECH</strong> · Brazo creativo-tecnológico del grupo</p>
-          </div>
+
+        <div class="capability-grid">
+          <article class="capability-card card-brand reveal">
+            <div class="card-top"><span>01</span><i></i></div>
+            <div>
+              <p class="card-label">ESTRATEGIA DE MARCA</p>
+              <h3>Una identidad que sabe qué decir y por qué.</h3>
+              <p>Posicionamiento, naming, identidad verbal y visual, arquitectura de marca y sistemas de diseño listos para crecer.</p>
+            </div>
+            <ul><li>Brand strategy</li><li>Identidad visual</li><li>Design systems</li></ul>
+          </article>
+
+          <article class="capability-card card-content reveal" data-delay="1">
+            <div class="card-top"><span>02</span><i></i></div>
+            <div>
+              <p class="card-label">CONTENIDO & CAMPAÑAS</p>
+              <h3>Ideas que detienen el scroll y mueven a la acción.</h3>
+              <p>Conceptos creativos, campañas integradas, social, guiones, producción y experiencias que convierten estrategia en cultura.</p>
+            </div>
+            <ul><li>Creative direction</li><li>Social & video</li><li>Campañas 360</li></ul>
+          </article>
+
+          <article class="capability-card card-growth reveal" data-delay="2">
+            <div class="card-image" aria-hidden="true">
+              <img src="assets/images/campaign-lab.webp" width="1024" height="1024" alt="" role="presentation" loading="lazy">
+            </div>
+            <div class="card-top"><span>03</span><i></i></div>
+            <div>
+              <p class="card-label">PERFORMANCE & GROWTH</p>
+              <h3>Menos vanity metrics. Más decisiones útiles.</h3>
+              <p>Paid media, SEO, CRO, experimentación, atribución y tableros conectados al resultado que sí importa.</p>
+            </div>
+            <ul><li>Paid media</li><li>Analytics</li><li>Experimentación</li></ul>
+          </article>
+
+          <article class="capability-card card-software reveal">
+            <div class="card-top"><span>04</span><i></i></div>
+            <div>
+              <p class="card-label">PRODUCTO & SOFTWARE</p>
+              <h3>Si la herramienta no existe, la construimos.</h3>
+              <p>Web apps, plataformas, portales, e-commerce, MVPs y sistemas internos diseñados alrededor de tu operación.</p>
+            </div>
+            <ul><li>UX/UI</li><li>Frontend + backend</li><li>Cloud & APIs</li></ul>
+          </article>
+
+          <article class="capability-card card-ai reveal" data-delay="1">
+            <div class="card-top"><span>05</span><i></i></div>
+            <div>
+              <p class="card-label">IA, DATOS & AUTOMATIZACIÓN</p>
+              <h3>El trabajo repetitivo se automatiza. El criterio se amplifica.</h3>
+              <p>Agentes de IA, integraciones, pipelines de datos, flujos CRM/ERP y observabilidad para operar con más inteligencia.</p>
+            </div>
+            <ul><li>Agentes IA</li><li>Automations</li><li>Data systems</li></ul>
+          </article>
         </div>
       </div>
+    </section>
 
-      <form class="contact-form glass-card reveal" id="contactForm" onsubmit="return submitContact(event)">
-        <h3>Cotizar proyecto 360</h3>
-        <div class="form-row">
-          <div class="form-field">
-            <label for="name">Nombre completo</label>
-            <input type="text" id="name" required placeholder="Tu nombre">
-          </div>
-          <div class="form-field">
-            <label for="company">Empresa / Marca</label>
-            <input type="text" id="company" placeholder="Tu marca (opcional)">
-          </div>
+    <section class="systems section-blue" id="sistema">
+      <div class="systems-grid">
+        <div class="systems-visual reveal">
+          <img src="assets/images/systems-orbit.webp" width="1024" height="1024" alt="Red tridimensional de módulos de software, datos y automatización conectados" loading="lazy">
+          <div class="systems-visual-label"><span>LIVE ARCHITECTURE</span><i></i><span>EC360</span></div>
         </div>
-        <div class="form-row">
-          <div class="form-field">
-            <label for="email">Email</label>
-            <input type="email" id="email" required placeholder="tu@email.com">
-          </div>
-          <div class="form-field">
-            <label for="phone">Teléfono / WhatsApp</label>
-            <input type="tel" id="phone" placeholder="+52 55 0000 0000">
-          </div>
-        </div>
-        <div class="form-field">
-          <label for="service">¿Qué servicio te interesa?</label>
-          <select id="service">
-            <option>Estrategia 360</option>
-            <option>Branding & Diseño</option>
-            <option>Contenido & Social Media</option>
-            <option>Software a la Medida</option>
-            <option>Performance & Ads</option>
-            <option>Automatización & IA</option>
-            <option>Proyecto integral (varios)</option>
-            <option>Otro / No estoy seguro</option>
-          </select>
-        </div>
-        <div class="form-field">
-          <label for="message">Cuéntanos sobre tu proyecto</label>
-          <textarea id="message" rows="4" placeholder="Tamaño de tu marca, principales retos, qué esperas resolver, presupuesto aproximado..."></textarea>
-        </div>
-        <button type="submit" class="btn btn-primary btn-full">
-          Enviar solicitud
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <p class="form-note">🔒 Tu información es confidencial. No compartimos datos.</p>
-      </form>
-    </div>
-  </div>
-</section>
+        <div class="systems-copy">
+          <div class="section-index light-index reveal"><span>03</span><p>EL DIFERENCIADOR</p></div>
+          <p class="kicker reveal">Marketing arriba. Ingeniería abajo.</p>
+          <h2 class="reveal">Creatividad que atrae.<br><span>Sistemas que convierten.</span></h2>
+          <p class="systems-lede reveal">No entregamos piezas sueltas. Diseñamos el flujo completo para que cada campaña tenga una operación capaz de responder, aprender y escalar.</p>
 
-<!-- =============== FOOTER =============== -->
-<footer class="footer">
-  <div class="container footer-inner">
-    <div class="footer-brand">
-      <div class="brand-logo">E</div>
-      <div>
-        <strong>Estudio Creativo 360</strong>
-        <p>Marketing + Software + Sistemas complejos.<br>La agencia que piensa como empresa de tecnología.</p>
+          <div class="two-layers reveal">
+            <div class="layer">
+              <span class="layer-number">01 / EXPERIENCIA</span>
+              <h3>Lo que ve tu cliente</h3>
+              <p>Marca · contenido · anuncios · landing pages · producto · conversación.</p>
+            </div>
+            <div class="layer layer-dark">
+              <span class="layer-number">02 / INFRAESTRUCTURA</span>
+              <h3>Lo que hace que funcione</h3>
+              <p>CRM · APIs · automatizaciones · IA · datos · backend · cloud.</p>
+            </div>
+          </div>
+
+          <a class="text-link reveal" href="#contacto">Mapear mi sistema <span>↗</span></a>
+        </div>
       </div>
-    </div>
-    <div class="footer-col">
-      <h5>Navegación</h5>
-      <ul>
-        <li><a href="#about">Nosotros</a></li>
-        <li><a href="#services">Servicios</a></li>
-        <li><a href="#differentiator">Diferenciador</a></li>
-        <li><a href="#process">Proceso</a></li>
-        <li><a href="#cases">Casos</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h5>Servicios</h5>
-      <ul>
-        <li>Estrategia 360</li>
-        <li>Branding & Diseño</li>
-        <li>Contenido & Social</li>
-        <li>Software a la medida</li>
-        <li>Performance & IA</li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h5>Construido por</h5>
-      <p class="footer-credits">
-        <strong>AGUITECH</strong><br>
-        Desarrollo, mantenimiento<br>y evolución del sitio.
-      </p>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <p>© <span id="year"></span> Estudio Creativo 360 by aguitech · Todos los derechos reservados.</p>
-    <p>Hecho con 🧠 + ❤️ en México · <a href="#hero">Volver arriba ↑</a></p>
-  </div>
-</footer>
+    </section>
 
-<!-- Toast -->
-<div class="toast" id="toast"></div>
+    <section class="method section-light" id="metodo">
+      <div class="section-shell">
+        <div class="section-head method-head reveal">
+          <div class="section-index"><span>04</span><p>MÉTODO</p></div>
+          <div>
+            <p class="kicker">De la ambición a producción</p>
+            <h2>Un proceso visible.<br><span>Sin cajas negras.</span></h2>
+          </div>
+          <p class="section-intro">Cada fase termina con una decisión o un entregable. Nada de presentaciones eternas que nunca llegan a producción.</p>
+        </div>
 
-<script src="script.js"></script>
+        <ol class="method-list">
+          <li class="method-item reveal">
+            <span class="method-num">01</span>
+            <div><p class="method-meta">DISCOVER</p><h3>Diagnóstico</h3></div>
+            <p>Mapeamos negocio, audiencia, stack, datos, fricciones y oportunidades.</p>
+            <span class="method-output">OUTPUT / MAPA 360</span>
+          </li>
+          <li class="method-item reveal">
+            <span class="method-num">02</span>
+            <div><p class="method-meta">DESIGN</p><h3>Arquitectura</h3></div>
+            <p>Priorizamos qué comunicar, qué automatizar, qué integrar y qué construir.</p>
+            <span class="method-output">OUTPUT / ROADMAP</span>
+          </li>
+          <li class="method-item reveal">
+            <span class="method-num">03</span>
+            <div><p class="method-meta">CREATE</p><h3>Diseño</h3></div>
+            <p>Creamos la narrativa, el sistema visual, las interfaces y los prototipos.</p>
+            <span class="method-output">OUTPUT / PROTOTIPO</span>
+          </li>
+          <li class="method-item reveal">
+            <span class="method-num">04</span>
+            <div><p class="method-meta">BUILD</p><h3>Implementación</h3></div>
+            <p>Lanzamos campañas, producto, software, integraciones y automatizaciones.</p>
+            <span class="method-output">OUTPUT / PRODUCCIÓN</span>
+          </li>
+          <li class="method-item reveal">
+            <span class="method-num">05</span>
+            <div><p class="method-meta">LEARN</p><h3>Iteración</h3></div>
+            <p>Medimos comportamiento, encontramos señales y optimizamos el sistema.</p>
+            <span class="method-output">OUTPUT / NEXT MOVE</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="work section-dark" id="trabajo">
+      <div class="section-shell">
+        <div class="section-head reveal">
+          <div class="section-index dark-index"><span>05</span><p>TRABAJO SELECCIONADO</p></div>
+          <div>
+            <p class="kicker">La estrategia se demuestra construyendo</p>
+            <h2>Ideas que ya viven<br><span>fuera del deck.</span></h2>
+          </div>
+          <p class="section-intro">Una muestra de cómo conectamos marca, experiencia y tecnología en productos reales.</p>
+        </div>
+
+        <div class="work-grid">
+          <a class="work-card work-card-main reveal" href="https://aguitech.github.io/planescofi/" target="_blank" rel="noopener">
+            <div class="work-art art-planes">
+              <span class="art-word">PLANES</span><span class="art-word outline">COFI</span>
+              <div class="art-orbit"></div>
+            </div>
+            <div class="work-info">
+              <div><span>ESTRATEGIA · WEB · CONVERSIÓN</span><h3>PlanesCOFI</h3></div>
+              <span class="work-arrow">↗</span>
+            </div>
+          </a>
+
+          <a class="work-card reveal" data-delay="1" href="https://aguitech.github.io/freework-capital-humano/" target="_blank" rel="noopener">
+            <div class="work-art art-freework">
+              <span>HUMAN</span><strong>+</strong><span>SYSTEM</span>
+              <div class="mini-grid"></div>
+            </div>
+            <div class="work-info">
+              <div><span>ARQUITECTURA DE SERVICIO · UX</span><h3>Freework</h3></div>
+              <span class="work-arrow">↗</span>
+            </div>
+          </a>
+
+          <a class="work-card reveal" data-delay="2" href="https://sxxysecret.com/" target="_blank" rel="noopener">
+            <div class="work-art art-sxxy">
+              <span>SXXY</span><span>SECRET</span>
+              <div class="pixel-field"></div>
+            </div>
+            <div class="work-info">
+              <div><span>PRODUCTO DIGITAL · CONTENIDO · IA</span><h3>SXXYSECRET</h3></div>
+              <span class="work-arrow">↗</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="engagements section-light" id="planes">
+      <div class="section-shell">
+        <div class="section-head reveal">
+          <div class="section-index"><span>06</span><p>MODELOS DE TRABAJO</p></div>
+          <div>
+            <p class="kicker">Tres puertas de entrada</p>
+            <h2>Empieza donde duele.<br><span>Escala hacia el sistema.</span></h2>
+          </div>
+          <p class="section-intro">El diagnóstico define alcance, equipo, inversión y calendario. Sin paquetes inflados ni horas que no necesitas.</p>
+        </div>
+
+        <div class="plans-grid">
+          <article class="plan-card reveal">
+            <div class="plan-top"><span>01</span><p>SPRINT</p></div>
+            <h3>Marca & Lanzamiento</h3>
+            <p class="plan-summary">Para convertir una idea, relanzamiento o nueva oferta en una presencia clara y lista para salir.</p>
+            <ul>
+              <li>Estrategia y posicionamiento</li>
+              <li>Identidad verbal + visual</li>
+              <li>Landing o experiencia de campaña</li>
+              <li>Kit de contenido de lanzamiento</li>
+              <li>Plan de medición</li>
+            </ul>
+            <div class="plan-fit"><span>IDEAL PARA</span><p>Startups, nuevas unidades, rebrands.</p></div>
+            <a href="#contacto" class="plan-cta" data-plan="Marca & Lanzamiento">Cotizar sprint <span>↗</span></a>
+          </article>
+
+          <article class="plan-card featured reveal" data-delay="1">
+            <div class="plan-ribbon">MÁS SOLICITADO</div>
+            <div class="plan-top"><span>02</span><p>PARTNERSHIP</p></div>
+            <h3>Growth OS</h3>
+            <p class="plan-summary">Para equipos que necesitan creatividad, adquisición y datos operando como una sola máquina.</p>
+            <ul>
+              <li>Estrategia trimestral</li>
+              <li>Contenido y campañas continuas</li>
+              <li>Paid media + experimentación</li>
+              <li>Dashboard y atribución</li>
+              <li>Automatizaciones de marketing</li>
+            </ul>
+            <div class="plan-fit"><span>IDEAL PARA</span><p>Marcas con producto validado y meta de crecimiento.</p></div>
+            <a href="#contacto" class="plan-cta" data-plan="Growth OS">Activar Growth OS <span>↗</span></a>
+          </article>
+
+          <article class="plan-card system-plan reveal" data-delay="2">
+            <div class="plan-top"><span>03</span><p>CONSULTING + BUILD</p></div>
+            <h3>Sistema 360</h3>
+            <p class="plan-summary">Para operaciones donde el reto de marketing ya es también un reto de producto, datos o software.</p>
+            <ul>
+              <li>Arquitectura de crecimiento</li>
+              <li>Software o plataforma a medida</li>
+              <li>IA, datos e integraciones</li>
+              <li>Automatización end-to-end</li>
+              <li>Roadmap y acompañamiento técnico</li>
+            </ul>
+            <div class="plan-fit"><span>IDEAL PARA</span><p>Empresas con procesos complejos o stack fragmentado.</p></div>
+            <a href="#contacto" class="plan-cta" data-plan="Sistema 360">Diseñar mi sistema <span>↗</span></a>
+          </article>
+        </div>
+        <p class="plans-note reveal">¿Solo necesitas una capacidad? También trabajamos sprints específicos de estrategia, UX/UI, automatización o software.</p>
+      </div>
+    </section>
+
+    <section class="faq section-dark" id="faq">
+      <div class="section-shell faq-grid">
+        <div class="faq-title reveal">
+          <div class="section-index dark-index"><span>07</span><p>PREGUNTAS</p></div>
+          <p class="kicker">Antes de empezar</p>
+          <h2>Lo complejo se puede explicar <span>simple.</span></h2>
+          <p>Si tu pregunta no está aquí, tráela al diagnóstico.</p>
+        </div>
+        <div class="faq-list reveal">
+          <details>
+            <summary>¿Son una agencia o una empresa de software?<span></span></summary>
+            <p>Las dos capacidades viven en el mismo estudio. El equipo estratégico define el problema y el equipo creativo y técnico diseña la solución completa, sin aventar el proyecto de un proveedor a otro.</p>
+          </details>
+          <details>
+            <summary>¿Puedo contratar solo marketing o solo software?<span></span></summary>
+            <p>Sí. Podemos entrar con una capacidad específica. El diagnóstico sirve para comprobar si ese es el cuello de botella real y evitar una solución incompleta.</p>
+          </details>
+          <details>
+            <summary>¿Trabajan con el equipo o agencia que ya tengo?<span></span></summary>
+            <p>Sí. Podemos funcionar como brazo estratégico, creativo o técnico, integrarnos a tu operación y dejar procesos, documentación y propiedad claramente definidos.</p>
+          </details>
+          <details>
+            <summary>¿El código y los activos quedan en mi empresa?<span></span></summary>
+            <p>Sí. Los entregables pagados, el código desarrollado para tu proyecto y su documentación se transfieren según el alcance acordado en contrato.</p>
+          </details>
+          <details>
+            <summary>¿Cómo cotizan un sistema complejo?<span></span></summary>
+            <p>Primero mapeamos objetivos, usuarios, integraciones, riesgos y fases. Con eso proponemos un roadmap, un equipo y una inversión por alcance; no una cifra improvisada por número de pantallas.</p>
+          </details>
+          <details>
+            <summary>¿Pueden firmar un NDA?<span></span></summary>
+            <p>Sí. Si el proyecto involucra información sensible, podemos formalizar la confidencialidad antes de revisar detalles técnicos o de negocio.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact section-coral" id="contacto">
+      <div class="contact-shell">
+        <div class="contact-copy reveal">
+          <div class="section-index coral-index"><span>08</span><p>DIAGNÓSTICO 360</p></div>
+          <p class="kicker">Tu siguiente movimiento empieza aquí</p>
+          <h2>Hablemos del problema que <span>nadie ha sabido conectar.</span></h2>
+          <p class="contact-lede">Cuéntanos qué quieres mover. Revisamos marca, adquisición, operación y tecnología para ubicar la oportunidad de mayor impacto.</p>
+          <div class="contact-promises">
+            <div><span>01</span><p>Sin pitch enlatado</p></div>
+            <div><span>02</span><p>NDA disponible</p></div>
+            <div><span>03</span><p>Alcance y propiedad claros</p></div>
+          </div>
+          <div class="direct-contact">
+            <span>¿Prefieres ir directo?</span>
+            <a id="emailLink" href="#">Cargando correo…</a>
+            <a id="whatsappLink" href="#" target="_blank" rel="noopener">WhatsApp comercial ↗</a>
+          </div>
+        </div>
+
+        <form class="diagnostic-form reveal" id="diagnosticForm" novalidate>
+          <div class="form-head">
+            <span>BRIEF / 001</span>
+            <span>ESTUDIO CREATIVO 360</span>
+          </div>
+          <div class="form-row two-cols">
+            <label>Nombre
+              <input type="text" id="name" name="name" autocomplete="name" required placeholder="Tu nombre">
+            </label>
+            <label>Empresa
+              <input type="text" id="company" name="company" autocomplete="organization" required placeholder="Nombre de tu empresa">
+            </label>
+          </div>
+          <div class="form-row two-cols">
+            <label>Email de trabajo
+              <input type="email" id="email" name="email" autocomplete="email" required placeholder="nombre@empresa.com">
+            </label>
+            <label>WhatsApp
+              <input type="tel" id="phone" name="phone" autocomplete="tel" required placeholder="Lada + número">
+            </label>
+          </div>
+
+          <fieldset>
+            <legend>¿Qué necesitas conectar?</legend>
+            <div class="check-grid">
+              <label class="check"><input type="checkbox" name="capability" value="Estrategia y marca"><span>Estrategia & marca</span></label>
+              <label class="check"><input type="checkbox" name="capability" value="Contenido y campañas"><span>Contenido & campañas</span></label>
+              <label class="check"><input type="checkbox" name="capability" value="Performance y datos"><span>Performance & datos</span></label>
+              <label class="check"><input type="checkbox" name="capability" value="Software a medida"><span>Software a medida</span></label>
+              <label class="check"><input type="checkbox" name="capability" value="IA y automatización"><span>IA & automatización</span></label>
+              <label class="check"><input type="checkbox" name="capability" value="No estoy seguro"><span>No estoy seguro</span></label>
+            </div>
+          </fieldset>
+
+          <div class="form-row two-cols">
+            <label>Modelo de interés
+              <select id="model" name="model" required>
+                <option value="">Selecciona una opción</option>
+                <option>Marca & Lanzamiento</option>
+                <option>Growth OS</option>
+                <option>Sistema 360</option>
+                <option>Sprint específico</option>
+                <option>Necesito orientación</option>
+              </select>
+            </label>
+            <label>Horizonte
+              <select id="timeline" name="timeline" required>
+                <option value="">¿Cuándo quieres empezar?</option>
+                <option>Lo antes posible</option>
+                <option>En 1 a 3 meses</option>
+                <option>En 3 a 6 meses</option>
+                <option>Estoy explorando</option>
+              </select>
+            </label>
+          </div>
+
+          <label>El reto en pocas palabras
+            <textarea id="challenge" name="challenge" rows="4" required minlength="20" maxlength="800" placeholder="¿Qué está frenando hoy a tu marca, crecimiento u operación?"></textarea>
+            <span class="char-count"><span id="charCount">0</span>/800</span>
+          </label>
+
+          <label class="privacy-check">
+            <input type="checkbox" id="privacy" required>
+            <span>Acepto que mis datos se usen para responder esta solicitud. <a href="aviso-de-privacidad.html" target="_blank" rel="noopener">Aviso de privacidad</a>.</span>
+          </label>
+
+          <button class="submit-btn" type="submit">
+            <span>ENVIAR BRIEF POR WHATSAPP</span>
+            <i aria-hidden="true">↗</i>
+          </button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <a class="brand footer-brand" href="#inicio" aria-label="Volver al inicio">
+        <span class="brand-mark" aria-hidden="true"><span>360</span><i></i></span>
+        <span class="brand-copy"><strong>ESTUDIO CREATIVO</strong><small>BY AGUITECH</small></span>
+      </a>
+      <p>Diseñamos la marca.<br>Construimos el sistema.</p>
+      <a class="footer-top-link" href="#inicio">VOLVER ARRIBA ↑</a>
+    </div>
+    <div class="footer-grid">
+      <div><span>NAVEGACIÓN</span><a href="#capacidades">Capacidades</a><a href="#sistema">El sistema</a><a href="#metodo">Método</a><a href="#planes">Modelos</a></div>
+      <div><span>AGUITECH</span><a href="https://aguitech.com/" target="_blank" rel="noopener">Sitio principal ↗</a><a href="https://github.com/aguitech" target="_blank" rel="noopener">GitHub ↗</a><a href="#trabajo">Trabajo seleccionado</a></div>
+      <div><span>CONTACTO</span><a id="footerEmail" href="#">Correo</a><a id="footerWhatsApp" href="#" target="_blank" rel="noopener">WhatsApp ↗</a><p>CDMX · Proyectos remotos</p></div>
+      <div><span>LEGAL</span><a href="aviso-de-privacidad.html">Aviso de privacidad</a><p>Hecho en México.<br>Operando en LATAM.</p></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> ESTUDIO CREATIVO 360 BY AGUITECH</span>
+      <span>CREATIVE SYSTEMS / VER. 1.0</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js" defer></script>
 </body>
 </html>
